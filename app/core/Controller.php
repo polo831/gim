@@ -33,12 +33,16 @@ class Controller
 
 	public function action404(){
 		http_response_code(404);
-		echo "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>404 No Encontrado</title>";
+		echo "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>GymControl - 404 No Encontrado</title>";
 		echo "<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'>";
-		echo "</head><body class='bg-dark text-white d-flex justify-content-center align-items-center vh-100 text-center'>";
-		echo "<div><h1 class='display-1 fw-bold'>404</h1><p class='fs-4'>Página no encontrada</p>";
-		echo "<a href='/gim/app/views/index.php' class='btn btn-primary'>Ir al Inicio</a></div>";
-		echo "</body></html>";
+		echo "<link href='/gim/public/css/gym-auth.css' rel='stylesheet'>";
+		echo "</head><body class='gym-auth-body'>";
+		echo "<main class='gym-card text-center'>";
+		echo "<div class='gym-brand-title mb-2'><span class='brand-white'>Gym</span><span class='brand-blue'>Control</span></div>";
+		echo "<div class='gym-divider gym-divider--glow'></div>";
+		echo "<h1 class='display-1 fw-bold text-white mb-1'>404</h1><p class='fs-5 mb-4' style='color:#cbd5e1;'>Página no encontrada</p>";
+		echo "<a href='/gim/app/views/index.php' class='gym-btn-primary text-decoration-none'>Ir al Inicio</a>";
+		echo "</main></body></html>";
 		exit();
 	}
 	

@@ -1,0 +1,778 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --gym-blue: #0d8bff;
+    --gym-blue-bright: #38bdf8;
+    --gym-blue-deep: #0062e6;
+    --gym-card-bg: rgba(7, 15, 28, 0.78);
+    --gym-input-bg: rgba(14, 24, 42, 0.86);
+    --gym-text-muted: #94a3b8;
+    --gym-text-soft: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.gym-auth-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #ffffff;
+    background-color: #050a14;
+    background-image:
+        radial-gradient(circle at 50% 45%, rgba(13, 139, 255, 0.14) 0%, rgba(5, 10, 20, 0.62) 60%, rgba(3, 7, 15, 0.82) 100%),
+        url('/gim/public/img/gym-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+}
+
+.gym-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: var(--gym-card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(26, 140, 255, 0.65);
+    border-radius: 18px;
+    padding: 2.15rem 2rem 1.85rem;
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.75),
+        0 0 38px rgba(13, 139, 255, 0.24),
+        inset 0 0 28px rgba(13, 139, 255, 0.08);
+    overflow: hidden;
+}
+
+/* Destellos azules sutiles en bordes superior e inferior */
+.gym-card::before,
+.gym-card::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 3px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(96, 195, 255, 0.95) 0%, rgba(13, 139, 255, 0.35) 55%, transparent 100%);
+    pointer-events: none;
+}
+
+.gym-card::before {
+    top: -1px;
+}
+
+.gym-card::after {
+    bottom: -1px;
+}
+
+/* Cabecera de marca */
+.gym-brand {
+    text-align: center;
+}
+
+.gym-logo-box {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 0.75rem;
+    border-radius: 13px;
+    background: rgba(8, 22, 44, 0.9);
+    border: 1.5px solid rgba(26, 140, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 18px rgba(13, 139, 255, 0.28);
+    color: #29a3ff;
+}
+
+.gym-brand-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.gym-brand-title .brand-white {
+    color: #ffffff;
+}
+
+.gym-brand-title .brand-blue {
+    color: #1697ff;
+}
+
+.gym-brand-subtitle {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
+    color: var(--gym-text-muted);
+    font-weight: 500;
+}
+
+/* Pill badge para Acceso Administrativo */
+.gym-role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.95rem;
+    padding: 0.36rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(13, 139, 255, 0.09);
+    border: 1px solid rgba(41, 163, 255, 0.5);
+    color: #e2e8f0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    box-shadow: 0 0 14px rgba(13, 139, 255, 0.16);
+}
+
+.gym-role-pill svg {
+    color: #29a3ff;
+    flex-shrink: 0;
+}
+
+/* Separador con brillo azul */
+.gym-divider {
+    height: 1px;
+    width: 100%;
+    margin: 1.25rem 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(41, 163, 255, 0.55) 50%, transparent 100%);
+    position: relative;
+}
+
+.gym-divider--glow::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 3px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, transparent 100%);
+    filter: blur(1px);
+}
+
+/* Títulos de sección */
+.gym-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    margin: 0 0 0.5rem;
+}
+
+.gym-section-title svg {
+    color: #1697ff;
+    flex-shrink: 0;
+}
+
+.gym-welcome-title {
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    margin: 0 0 0.25rem;
+}
+
+.gym-helper-text {
+    text-align: center;
+    color: var(--gym-text-soft);
+    font-size: 0.87rem;
+    line-height: 1.45;
+    margin: 0 0 1.25rem;
+}
+
+/* Campos de formulario */
+.gym-field-group {
+    margin-bottom: 1rem;
+}
+
+.gym-field-label {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.45rem;
+}
+
+.gym-field-label svg {
+    color: #cbd5e1;
+    flex-shrink: 0;
+}
+
+.gym-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--gym-input-bg);
+    border: 1.5px solid rgba(26, 140, 255, 0.52);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gym-input-wrap:focus-within {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(13, 139, 255, 0.22), 0 0 16px rgba(13, 139, 255, 0.25);
+}
+
+.gym-input-icon {
+    position: absolute;
+    left: 0.9rem;
+    color: #8da2bf;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.gym-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.78rem 1rem 0.78rem 2.75rem;
+    border-radius: 10px;
+}
+
+.gym-input--has-toggle {
+    padding-right: 2.85rem;
+}
+
+.gym-input::placeholder {
+    color: #889ab5;
+    font-weight: 400;
+}
+
+.gym-input:-webkit-autofill,
+.gym-input:-webkit-autofill:hover,
+.gym-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #0e182a inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.gym-toggle-pass {
+    position: absolute;
+    right: 0.65rem;
+    background: transparent;
+    border: 0;
+    color: #cbd5e1;
+    padding: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.gym-toggle-pass:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Botón principal azul brillante */
+.gym-btn-primary {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.25rem;
+    margin-top: 0.35rem;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #1a91ff 0%, #006eff 100%);
+    color: #ffffff;
+    font-size: 1.03rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0, 110, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.gym-btn-primary:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 26px rgba(13, 139, 255, 0.6);
+}
+
+.gym-btn-primary:active {
+    transform: translateY(1px);
+}
+
+/* Enlaces inferiores */
+.gym-link-row {
+    text-align: center;
+    margin-top: 1.1rem;
+}
+
+.gym-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    color: var(--gym-text-soft);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.gym-link:hover {
+    color: #ffffff;
+}
+
+.gym-footer-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--gym-text-soft);
+    margin-top: 0.15rem;
+}
+
+.gym-footer-note svg {
+    color: #29a3ff;
+    flex-shrink: 0;
+}
+
+/* Alerta de error coherente con tema oscuro */
+.gym-alert-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    background: rgba(220, 38, 38, 0.18);
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    color: #fecaca;
+    border-radius: 10px;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.87rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.gym-alert-error .btn-close {
+    margin-left: auto;
+    filter: invert(1);
+    opacity: 0.75;
+}
+
+/* =========================================================
+   Extensiones compartidas para Panel Admin, Perfil y Tótem
+   ========================================================= */
+
+body.gym-app-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #e2e8f0;
+    background-color: #050a14;
+    background-image:
+        radial-gradient(circle at 50% 25%, rgba(13, 139, 255, 0.14) 0%, rgba(5, 10, 20, 0.72) 60%, rgba(3, 7, 15, 0.90) 100%),
+        url('/gim/public/img/gym-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color-scheme: dark;
+}
+
+.gym-card--wide {
+    max-width: 580px;
+}
+
+.gym-card--success {
+    border-color: rgba(34, 197, 94, 0.75);
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.75),
+        0 0 42px rgba(34, 197, 94, 0.25),
+        inset 0 0 28px rgba(34, 197, 94, 0.08);
+}
+
+.gym-card--success::before,
+.gym-card--success::after {
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.95) 0%, rgba(34, 197, 94, 0.35) 55%, transparent 100%);
+}
+
+.gym-card--danger {
+    border-color: rgba(239, 68, 68, 0.78);
+    box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.75),
+        0 0 42px rgba(239, 68, 68, 0.26),
+        inset 0 0 28px rgba(239, 68, 68, 0.08);
+}
+
+.gym-card--danger::before,
+.gym-card--danger::after {
+    background: radial-gradient(circle, rgba(248, 113, 113, 0.95) 0%, rgba(239, 68, 68, 0.35) 55%, transparent 100%);
+}
+
+/* Navbar superior translúcida */
+.gym-navbar {
+    background: rgba(7, 15, 28, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(26, 140, 255, 0.45);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 1px 18px rgba(13, 139, 255, 0.14);
+    padding: 0.75rem 0;
+}
+
+.gym-nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.gym-nav-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(8, 22, 44, 0.92);
+    border: 1.5px solid rgba(26, 140, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #29a3ff;
+    box-shadow: 0 0 14px rgba(13, 139, 255, 0.25);
+}
+
+.gym-nav-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+/* Contenedor tipo panel */
+.gym-panel {
+    position: relative;
+    background: rgba(7, 15, 28, 0.80);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(26, 140, 255, 0.52);
+    border-radius: 18px;
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(13, 139, 255, 0.16),
+        inset 0 0 24px rgba(13, 139, 255, 0.06);
+}
+
+.gym-status-box {
+    background: rgba(14, 24, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 14px;
+    padding: 1.35rem 1.25rem;
+}
+
+/* Inputs oscuros para formularios */
+.gym-form-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 0.4rem;
+}
+
+.gym-control,
+.gym-control:focus {
+    background-color: var(--gym-input-bg);
+    border: 1.5px solid rgba(26, 140, 255, 0.45);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 0.62rem 0.88rem;
+    color-scheme: dark;
+}
+
+.gym-control:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(13, 139, 255, 0.22);
+}
+
+.gym-control::placeholder {
+    color: #7c8fa8;
+}
+
+.gym-form-text {
+    color: var(--gym-text-muted);
+    font-size: 0.78rem;
+    margin-top: 0.25rem;
+}
+
+/* Tabla oscura */
+.gym-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: rgba(56, 189, 248, 0.15);
+    --bs-table-hover-bg: rgba(13, 139, 255, 0.10);
+    --bs-table-hover-color: #ffffff;
+    --bs-table-striped-bg: rgba(14, 24, 42, 0.45);
+    --bs-table-striped-color: #e2e8f0;
+    margin-bottom: 0;
+}
+
+.gym-table thead th {
+    background: rgba(10, 24, 46, 0.94);
+    color: #7dd3fc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1.5px solid rgba(26, 140, 255, 0.45);
+    padding: 0.9rem 0.85rem;
+    white-space: nowrap;
+}
+
+.gym-table tbody td {
+    padding: 0.85rem;
+    vertical-align: middle;
+}
+
+/* Pestañas oscuras */
+.gym-tabs {
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    gap: 0.4rem;
+}
+
+.gym-tabs .nav-link {
+    color: var(--gym-text-muted);
+    background: rgba(14, 24, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 0.6rem 1.15rem;
+    transition: all 0.18s ease;
+}
+
+.gym-tabs .nav-link:hover {
+    color: #ffffff;
+    background: rgba(13, 139, 255, 0.16);
+}
+
+.gym-tabs .nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(180deg, rgba(26, 145, 255, 0.35) 0%, rgba(13, 139, 255, 0.18) 100%);
+    border-color: rgba(56, 189, 248, 0.6);
+    box-shadow: 0 -2px 14px rgba(13, 139, 255, 0.25);
+}
+
+/* Botones auxiliares */
+.gym-btn-outline {
+    background: rgba(13, 139, 255, 0.08);
+    border: 1.5px solid rgba(41, 163, 255, 0.5);
+    color: #e2e8f0;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.gym-btn-outline:hover {
+    background: rgba(13, 139, 255, 0.22);
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.gym-btn-sm-primary {
+    background: linear-gradient(180deg, #1a91ff 0%, #006eff 100%);
+    border: 0;
+    color: #ffffff;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0, 110, 255, 0.4);
+    transition: filter 0.15s ease;
+}
+
+.gym-btn-sm-primary:hover {
+    filter: brightness(1.1);
+    color: #ffffff;
+}
+
+.gym-avatar-ring {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: 2.5px solid rgba(41, 163, 255, 0.75);
+    box-shadow: 0 0 22px rgba(13, 139, 255, 0.32);
+}
+
+/* Alertas oscuras */
+.gym-alert {
+    border-radius: 12px;
+    border: 1px solid;
+    backdrop-filter: blur(8px);
+}
+
+.gym-alert--success {
+    background: rgba(22, 163, 74, 0.2);
+    border-color: rgba(74, 222, 128, 0.55);
+    color: #dcfce7;
+}
+
+.gym-alert--danger {
+    background: rgba(220, 38, 38, 0.2);
+    border-color: rgba(248, 113, 113, 0.55);
+    color: #fecaca;
+}
+
+.gym-alert--warning {
+    background: rgba(234, 179, 8, 0.18);
+    border-color: rgba(250, 204, 21, 0.5);
+    color: #fef08a;
+}
+
+.gym-alert .btn-close {
+    filter: invert(1);
+}
+
+/* =========================================================
+   Tema Claro / Fondo Blanco de Alta Legibilidad (Admin & Perfil)
+   ========================================================= */
+
+body.gym-light-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0f172a;
+    background-color: #ffffff;
+    color-scheme: light;
+}
+
+.gym-light-panel {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #0d8bff;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+}
+
+.gym-light-divider {
+    height: 1px;
+    width: 100%;
+    margin: 1.25rem 0;
+    background: #e2e8f0;
+}
+
+.gym-light-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.4rem;
+}
+
+.gym-light-control,
+.gym-light-control:focus {
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0f172a;
+    border-radius: 10px;
+    padding: 0.62rem 0.88rem;
+    color-scheme: light;
+}
+
+.gym-light-control:focus {
+    border-color: #0d8bff;
+    box-shadow: 0 0 0 3px rgba(13, 139, 255, 0.16);
+}
+
+.gym-light-control::placeholder {
+    color: #94a3b8;
+}
+
+.gym-light-table {
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #0f172a;
+    --bs-table-border-color: #e2e8f0;
+    --bs-table-hover-bg: #f1f5f9;
+    --bs-table-hover-color: #0f172a;
+    --bs-table-striped-bg: #f8fafc;
+    --bs-table-striped-color: #0f172a;
+    margin-bottom: 0;
+    font-size: 0.94rem;
+}
+
+.gym-light-table thead th {
+    background: #0b1629;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2.5px solid #0d8bff;
+    padding: 0.95rem 0.9rem;
+    white-space: nowrap;
+}
+
+.gym-light-table tbody td {
+    padding: 0.95rem 0.9rem;
+    vertical-align: middle;
+}
+
+.gym-light-tabs {
+    border-bottom: 2px solid #e2e8f0;
+    gap: 0.4rem;
+}
+
+.gym-light-tabs .nav-link {
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 0.65rem 1.25rem;
+    transition: all 0.15s ease;
+}
+
+.gym-light-tabs .nav-link:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+}
+
+.gym-light-tabs .nav-link.active {
+    color: #0062e6;
+    background: #ffffff;
+    border-color: #cbd5e1;
+    border-top: 2.5px solid #0d8bff;
+    box-shadow: 0 -2px 10px rgba(13, 139, 255, 0.08);
+}
+
+.gym-btn-light-outline {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #1e293b;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.gym-btn-light-outline:hover {
+    background: #f1f5f9;
+    border-color: #0d8bff;
+    color: #0062e6;
+}
+
+@media (max-width: 480px) {
+    .gym-card {
+        padding: 1.8rem 1.35rem 1.5rem;
+    }
+
+    .gym-brand-title {
+        font-size: 1.75rem;
+    }
+
+    .gym-section-title {
+        font-size: 1.12rem;
+    }
+}

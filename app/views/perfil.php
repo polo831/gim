@@ -40,58 +40,72 @@ $fotoMostrar = !empty($socio->foto_url)
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi Perfil - <?php echo htmlspecialchars($socio->nombre); ?></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymControl - Mi Perfil (<?php echo htmlspecialchars($socio->nombre); ?>)</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/gim/public/css/gym-auth.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body class="gym-light-body">
 
-<nav class="navbar navbar-dark bg-dark mb-4">
-    <div class="container">
-        <span class="navbar-brand fw-bold">🏋️‍♂️ Mi Perfil de Socio</span>
-        <div>
-            <a href="index.php" class="btn btn-outline-light btn-sm me-2">Entrada DNI</a>
-            <a href="perfil.php?logout=1" class="btn btn-danger btn-sm">Salir</a>
+<nav class="gym-navbar mb-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a class="gym-nav-brand" href="index.php">
+            <span class="gym-nav-logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6.5 6.5v11"/>
+                    <path d="M17.5 6.5v11"/>
+                    <path d="M3.5 8.5v7"/>
+                    <path d="M20.5 8.5v7"/>
+                    <path d="M6.5 12h11"/>
+                </svg>
+            </span>
+            <span class="gym-nav-title"><span class="brand-white">Gym</span><span style="color:#1697ff;">Control</span> <small class="fs-6 fw-normal" style="color:#94a3b8;">· Mi Perfil</small></span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <a href="index.php" class="btn gym-btn-outline btn-sm px-3">Entrada DNI</a>
+            <a href="perfil.php?logout=1" class="btn btn-danger btn-sm fw-semibold px-3" style="border-radius: 10px;">Salir</a>
         </div>
     </div>
 </nav>
 
 <div class="container pb-5">
     <?php if ($feedback && $feedback['mensaje']): ?>
-        <div class="alert alert-<?php echo $feedback['tipo']; ?> alert-dismissible fade show" role="alert">
+        <div class="alert alert-<?php echo htmlspecialchars($feedback['tipo']); ?> alert-dismissible fade show mb-4" role="alert">
             <?php echo htmlspecialchars($feedback['mensaje']); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
         </div>
     <?php endif; ?>
 
     <div class="row g-4">
         <div class="col-md-4">
-            <div class="card shadow-sm text-center p-4">
+            <div class="gym-light-panel text-center p-4">
                 <img src="<?php echo $fotoMostrar; ?>" alt="Foto de perfil"
-                     class="rounded-circle mx-auto mb-3 border"
-                     style="width: 140px; height: 140px; object-fit: cover;">
+                     class="rounded-circle mx-auto mb-3 gym-avatar-ring">
 
-                <h4 class="fw-bold mb-1"><?php echo htmlspecialchars($socio->nombre . ' ' . $socio->apellido); ?></h4>
-                <p class="text-muted mb-2">DNI: <?php echo htmlspecialchars($socio->dni); ?></p>
+                <h4 class="fw-bold mb-1" style="color: #0f172a;"><?php echo htmlspecialchars($socio->nombre . ' ' . $socio->apellido); ?></h4>
+                <p class="mb-2 small" style="color: #475569;">DNI: <strong style="color: #0369a1;"><?php echo htmlspecialchars($socio->dni); ?></strong></p>
 
                 <?php if ($socio->fecha_vencimiento >= date('Y-m-d')): ?>
-                    <span class="badge bg-success mb-2">Cuota al día</span>
+                    <span class="badge bg-success px-3 py-2 mb-2">Cuota al día</span>
                 <?php else: ?>
-                    <span class="badge bg-danger mb-2">Cuota vencida</span>
+                    <span class="badge bg-danger px-3 py-2 mb-2">Cuota vencida</span>
                 <?php endif; ?>
-                <p class="small text-muted mb-3">Vencimiento: <strong><?php echo $socio->fecha_vencimiento; ?></strong></p>
+                <p class="small mb-3" style="color: #334155;">Vencimiento: <strong style="color: #0f172a;"><?php echo htmlspecialchars($socio->fecha_vencimiento); ?></strong></p>
 
-                <form method="POST" enctype="multipart/form-data" class="text-start border-top pt-3">
+                <div class="gym-light-divider my-3"></div>
+
+                <form method="POST" enctype="multipart/form-data" class="text-start">
                     <input type="hidden" name="accion" value="subir_foto">
                     <input type="hidden" name="dni" value="<?php echo htmlspecialchars($socio->dni); ?>">
-                    <label class="form-label small fw-bold">Cambiar foto de perfil</label>
-                    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mb-2" required>
-                    <button type="submit" class="btn btn-dark btn-sm w-100">Subir Foto</button>
+                    <label class="form-label gym-light-label">Cambiar foto de perfil</label>
+                    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm gym-light-control mb-3" required>
+                    <button type="submit" class="btn gym-btn-light-outline btn-sm w-100 py-2">Subir Foto</button>
                 </form>
             </div>
         </div>
 
         <div class="col-md-8">
-            <ul class="nav nav-tabs mb-3" id="perfilTabs" role="tablist">
+            <ul class="nav nav-tabs gym-light-tabs mb-3" id="perfilTabs" role="tablist">
                 <li class="nav-item">
                     <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#tab-rutina" type="button">Mi Rutina</button>
                 </li>
@@ -105,32 +119,32 @@ $fotoMostrar = !empty($socio->foto_url)
 
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="tab-rutina">
-                    <div class="card shadow-sm p-4">
-                        <h5 class="fw-bold mb-3">Cargar / Actualizar Rutina</h5>
+                    <div class="gym-light-panel p-4">
+                        <h5 class="fw-bold mb-3" style="color: #0f172a;">Cargar / Actualizar Rutina</h5>
                         <form method="POST">
                             <input type="hidden" name="accion" value="guardar_rutina">
                             <input type="hidden" name="dni" value="<?php echo htmlspecialchars($socio->dni); ?>">
                             <div class="mb-3">
-                                <label class="form-label">Nombre de la rutina</label>
-                                <input type="text" name="titulo_rutina" class="form-control"
+                                <label class="form-label gym-light-label">Nombre de la rutina</label>
+                                <input type="text" name="titulo_rutina" class="form-control gym-light-control"
                                        value="<?php echo htmlspecialchars($rutina->titulo ?? 'Rutina Semanal'); ?>" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Ejercicios, series y repeticiones</label>
-                                <textarea name="detalle_rutina" rows="8" class="form-control"
+                                <label class="form-label gym-light-label">Ejercicios, series y repeticiones</label>
+                                <textarea name="detalle_rutina" rows="8" class="form-control gym-light-control"
                                           placeholder="Ej:&#10;Lunes - Pecho y Tríceps:&#10;- Press banca 4x10&#10;- Aperturas 3x12..." required><?php echo htmlspecialchars($rutina->detalle ?? ''); ?></textarea>
                             </div>
-                            <button type="submit" class="btn btn-primary fw-bold">Guardar Rutina</button>
+                            <button type="submit" class="gym-btn-primary px-4" style="width: auto;">Guardar Rutina</button>
                         </form>
                     </div>
                 </div>
 
                 <div class="tab-pane fade" id="tab-historial">
-                    <div class="card shadow-sm p-4">
-                        <h5 class="fw-bold mb-3">Historial de Asistencias</h5>
+                    <div class="gym-light-panel p-4">
+                        <h5 class="fw-bold mb-3" style="color: #0f172a;">Historial de Asistencias</h5>
                         <div class="table-responsive">
-                            <table class="table table-striped align-middle">
-                                <thead class="table-dark">
+                            <table class="table gym-light-table table-striped table-hover align-middle">
+                                <thead>
                                     <tr>
                                         <th>Fecha y Hora</th>
                                         <th>Estado del Ingreso</th>
@@ -140,19 +154,19 @@ $fotoMostrar = !empty($socio->foto_url)
                                     <?php if (!empty($historial)): ?>
                                         <?php foreach ($historial as $item): ?>
                                             <tr>
-                                                <td><?php echo htmlspecialchars($item->fecha_hora); ?></td>
+                                                <td class="fw-medium" style="color: #0f172a;"><?php echo htmlspecialchars($item->fecha_hora); ?></td>
                                                 <td>
                                                     <?php if ($item->acceso_permitido): ?>
-                                                        <span class="badge bg-success">Permitido</span>
+                                                        <span class="badge bg-success px-2 py-1">Permitido</span>
                                                     <?php else: ?>
-                                                        <span class="badge bg-danger">Denegado</span>
+                                                        <span class="badge bg-danger px-2 py-1">Denegado</span>
                                                     <?php endif; ?>
                                                 </td>
                                             </tr>
                                         <?php endforeach; ?>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="2" class="text-center text-muted py-3">Aún no tienes asistencias registradas.</td>
+                                            <td colspan="2" class="text-center py-3" style="color: #64748b;">Aún no tienes asistencias registradas.</td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>
@@ -162,41 +176,41 @@ $fotoMostrar = !empty($socio->foto_url)
                 </div>
 
                 <div class="tab-pane fade" id="tab-datos">
-                    <div class="card shadow-sm p-4">
-                        <h5 class="fw-bold mb-3">Modificar Datos Personales</h5>
+                    <div class="gym-light-panel p-4">
+                        <h5 class="fw-bold mb-3" style="color: #0f172a;">Modificar Datos Personales</h5>
                         <form method="POST">
                             <input type="hidden" name="accion" value="actualizar_datos">
                             <input type="hidden" name="dni" value="<?php echo htmlspecialchars($socio->dni); ?>">
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Nombre</label>
-                                    <input type="text" name="nombre" class="form-control"
+                                    <label class="form-label gym-light-label">Nombre</label>
+                                    <input type="text" name="nombre" class="form-control gym-light-control"
                                            value="<?php echo htmlspecialchars($socio->nombre); ?>" required>
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Apellido</label>
-                                    <input type="text" name="apellido" class="form-control"
+                                    <label class="form-label gym-light-label">Apellido</label>
+                                    <input type="text" name="apellido" class="form-control gym-light-control"
                                            value="<?php echo htmlspecialchars($socio->apellido); ?>" required>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Teléfono</label>
-                                    <input type="text" name="telefono" class="form-control"
+                                    <label class="form-label gym-light-label">Teléfono</label>
+                                    <input type="text" name="telefono" class="form-control gym-light-control"
                                            value="<?php echo htmlspecialchars($socio->telefono ?? ''); ?>">
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label">Email</label>
-                                    <input type="email" name="email" class="form-control"
+                                    <label class="form-label gym-light-label">Email</label>
+                                    <input type="email" name="email" class="form-control gym-light-control"
                                            value="<?php echo htmlspecialchars($socio->email ?? ''); ?>">
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Fecha de Nacimiento</label>
-                                <input type="date" name="fecha_nacimiento" class="form-control"
+                                <label class="form-label gym-light-label">Fecha de Nacimiento</label>
+                                <input type="date" name="fecha_nacimiento" class="form-control gym-light-control"
                                        value="<?php echo htmlspecialchars($socio->fecha_nacimiento ?? ''); ?>">
                             </div>
-                            <button type="submit" class="btn btn-success fw-bold">Guardar Cambios</button>
+                            <button type="submit" class="gym-btn-primary px-4" style="width: auto;">Guardar Cambios</button>
                         </form>
                     </div>
                 </div>
