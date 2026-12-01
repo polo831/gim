@@ -9,7 +9,17 @@ class SocioModel extends Model
 
     public static function obtenerTodos()
     {
-        $sql = "SELECT * FROM socios WHERE eliminado = 0 ORDER BY id_socio DESC";
+        $sql = "SELECT 
+                    s.*,
+                    COALESCE(
+                        (SELECT p.fecha_pago FROM pagos p WHERE p.id_socio = s.id_socio ORDER BY p.fecha_pago DESC, p.id_pago DESC LIMIT 1),
+                        s.fecha_alta
+                    ) AS fecha_pago,
+                    (SELECT a.fecha_hora FROM asistencias a WHERE a.id_socio = s.id_socio ORDER BY a.fecha_hora DESC, a.id_asistencia DESC LIMIT 1) AS ultimo_ingreso,
+                    (SELECT a.acceso_permitido FROM asistencias a WHERE a.id_socio = s.id_socio ORDER BY a.fecha_hora DESC, a.id_asistencia DESC LIMIT 1) AS ultimo_ingreso_permitido
+                FROM socios s
+                WHERE s.eliminado = 0
+                ORDER BY s.id_socio DESC";
         $res = DataBase::getRecords($sql);
         return $res['status'] ? $res['resultado'] : [];
     }
@@ -22,7 +32,15 @@ class SocioModel extends Model
 
     public static function obtenerPorId($id)
     {
-        $sql = "SELECT * FROM socios WHERE id_socio = :id AND eliminado = 0 LIMIT 1";
+        $sql = "SELECT 
+                    s.*,
+                    COALESCE(
+                        (SELECT p.fecha_pago FROM pagos p WHERE p.id_socio = s.id_socio ORDER BY p.fecha_pago DESC, p.id_pago DESC LIMIT 1),
+                        s.fecha_alta
+                    ) AS fecha_pago
+                FROM socios s
+                WHERE s.id_socio = :id AND s.eliminado = 0
+                LIMIT 1";
         return DataBase::getRecord($sql, [':id' => $id]);
     }
 
@@ -31,7 +49,7 @@ class SocioModel extends Model
         $sql = "INSERT INTO socios (dni, nombre, apellido, telefono, email, fecha_nacimiento, fecha_alta, fecha_vencimiento)
                 VALUES (:dni, :nombre, :apellido, :telefono, :email, :fecha_nacimiento, :fecha_alta, :fecha_vencimiento)";
         $res = DataBase::execute($sql, $datos);
-        if ($res['status']) {
+        if ($res) {
             $last = DataBase::getRecord("SELECT LAST_INSERT_ID() AS id");
             return $last ? $last->id : true;
         }
@@ -53,15 +71,27 @@ class SocioModel extends Model
         return DataBase::execute($sql, [':id_socio' => $id_socio]);
     }
 
-    public static function registrarPago($id_socio, $fecha_pago, $fecha_vencimiento)
+    public static function registrarPago($id_socio, $fecha_pago, $nuevo_vencimiento, $monto = 0, $metodo_pago = 'efectivo')
     {
-        $sql = "INSERT INTO pagos (id_socio, fecha_pago, fecha_vencimiento)
-                VALUES (:id_socio, :fecha_pago, :fecha_vencimiento)";
-        return DataBase::execute($sql, [
-            ':id_socio' => $id_socio,
-            ':fecha_pago' => $fecha_pago,
-            ':fecha_vencimiento' => $fecha_vencimiento
-        ]);
+        try {
+            $adminId = $_SESSION['admin_id'] ?? null;
+            $plan = DataBase::getRecord("SELECT id_plan FROM planes WHERE activo = 1 LIMIT 1");
+            $idPlan = ($plan && isset($plan->id_plan)) ? $plan->id_plan : null;
+
+            $sql = "INSERT INTO pagos (id_socio, id_plan, id_admin, fecha_pago, monto, metodo_pago, nuevo_vencimiento)
+                    VALUES (:id_socio, :id_plan, :id_admin, :fecha_pago, :monto, :metodo_pago, :nuevo_vencimiento)";
+            return DataBase::execute($sql, [
+                ':id_socio' => $id_socio,
+                ':id_plan' => $idPlan,
+                ':id_admin' => $adminId,
+                ':fecha_pago' => $fecha_pago,
+                ':monto' => $monto,
+                ':metodo_pago' => $metodo_pago,
+                ':nuevo_vencimiento' => $nuevo_vencimiento
+            ]);
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 
     public static function registrarAsistencia($id_socio, $permitido)

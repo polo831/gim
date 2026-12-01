@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../controllers/SocioController.php';
 
 $socioActual = null;
 if (isset($_GET['id'])) {
-    $socioActual = Socio::obtenerPorId($_GET['id']);
+    $socioActual = SocioModel::obtenerPorId($_GET['id']);
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
