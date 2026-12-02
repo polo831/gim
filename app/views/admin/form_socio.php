@@ -12,6 +12,8 @@ if (isset($_GET['id'])) {
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     SocioController::guardar();
 }
+
+$secActivo = 'socios';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -20,43 +22,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GymControl - <?php echo $socioActual ? 'Editar Socio' : 'Nuevo Socio'; ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/gim/public/css/gym-auth.css" rel="stylesheet">
+    <link href="/gim/public/css/gym-auth.css?v=<?php echo @filemtime(__DIR__ . '/../../../public/css/gym-auth.css'); ?>" rel="stylesheet">
 </head>
-<body class="gym-light-body">
+<body class="gym-admin-body">
 
-    <nav class="gym-navbar">
-        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <a class="gym-nav-brand" href="dashboard.php">
-                <span class="gym-nav-logo" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6.5 6.5v11"/>
-                        <path d="M17.5 6.5v11"/>
-                        <path d="M3.5 8.5v7"/>
-                        <path d="M20.5 8.5v7"/>
-                        <path d="M6.5 12h11"/>
-                    </svg>
-                </span>
-                <span class="gym-nav-title"><span class="brand-white">Gym</span><span style="color:#1697ff;">Control</span></span>
-            </a>
+    <?php require __DIR__ . '/_header.php'; ?>
 
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                <span class="gym-role-pill mt-0 py-1 px-3">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                        <circle cx="12" cy="7" r="4"/>
-                    </svg>
-                    <strong><?php echo htmlspecialchars($_SESSION['admin_nombre'] ?? 'Administrador'); ?></strong>
-                    <span class="badge bg-primary ms-1">Admin</span>
-                </span>
-                <a href="dashboard.php" class="btn gym-btn-outline btn-sm px-3">Panel Socios</a>
-                <a href="logout.php" class="btn btn-danger btn-sm fw-semibold px-3" style="border-radius: 10px;">Cerrar Sesión</a>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container my-5" style="max-width: 680px;">
-        <div class="gym-light-panel p-4 p-md-5">
-            <h2 class="mb-1 text-center fw-bold" style="color: #0f172a;">
+    <div class="container my-4" style="max-width: 540px;">
+        <div class="gym-light-panel p-4">
+            <h2 class="h4 mb-1 text-center fw-bold" style="color: #0f172a;">
                 <?php echo $socioActual ? 'Editar Socio' : 'Registrar Nuevo Socio'; ?>
             </h2>
             <p class="text-center small mb-3" style="color: #475569;">
@@ -117,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="gym-light-divider"></div>
 
                 <div class="d-flex justify-content-between align-items-center gap-3">
-                    <a href="dashboard.php" class="btn gym-btn-light-outline px-4 py-2">Cancelar</a>
+                    <a href="dashboard.php?sec=socios" class="btn gym-btn-light-outline px-4 py-2">Cancelar</a>
                     <button type="submit" class="gym-btn-primary px-4" style="width: auto; margin-top: 0;">
                         Guardar Socio
                     </button>

@@ -43,15 +43,15 @@ $fotoMostrar = !empty($socio->foto_url)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GymControl - Mi Perfil (<?php echo htmlspecialchars($socio->nombre); ?>)</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/gim/public/css/gym-auth.css" rel="stylesheet">
+    <link href="/gim/public/css/gym-auth.css?v=<?php echo @filemtime(__DIR__ . '/../../public/css/gym-auth.css'); ?>" rel="stylesheet">
 </head>
 <body class="gym-light-body">
 
-<nav class="gym-navbar mb-4">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+<nav class="gym-navbar mb-3" style="padding: 0.52rem 0;">
+    <div class="gym-admin-container d-flex flex-wrap justify-content-between align-items-center gap-2" style="max-width: 820px;">
         <a class="gym-nav-brand" href="index.php">
-            <span class="gym-nav-logo" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <span class="gym-nav-logo" style="width: 32px; height: 32px;" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6.5 6.5v11"/>
                     <path d="M17.5 6.5v11"/>
                     <path d="M3.5 8.5v7"/>
@@ -59,68 +59,61 @@ $fotoMostrar = !empty($socio->foto_url)
                     <path d="M6.5 12h11"/>
                 </svg>
             </span>
-            <span class="gym-nav-title"><span class="brand-white">Gym</span><span style="color:#1697ff;">Control</span> <small class="fs-6 fw-normal" style="color:#94a3b8;">· Mi Perfil</small></span>
+            <span class="gym-nav-title" style="font-size: 1.08rem;"><span class="brand-white">Gym</span><span style="color:#1697ff;">Control</span> <small class="fw-normal" style="color:#94a3b8; font-size: 0.85rem;">· Mi Perfil</small></span>
         </a>
         <div class="d-flex align-items-center gap-2">
             <a href="index.php" class="btn gym-btn-outline btn-sm px-3">Entrada DNI</a>
-            <a href="perfil.php?logout=1" class="btn btn-danger btn-sm fw-semibold px-3" style="border-radius: 10px;">Salir</a>
+            <a href="perfil.php?logout=1" class="btn btn-danger btn-sm fw-semibold px-3" style="border-radius: 8px;">Salir</a>
         </div>
     </div>
 </nav>
 
-<div class="container pb-5">
-    <?php if ($feedback && $feedback['mensaje']): ?>
-        <div class="alert alert-<?php echo htmlspecialchars($feedback['tipo']); ?> alert-dismissible fade show mb-4" role="alert">
-            <?php echo htmlspecialchars($feedback['mensaje']); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
-    <?php endif; ?>
-
-    <div class="row g-4">
+<div class="gym-admin-container pb-4" style="max-width: 820px;">
+    <div class="row g-3">
         <div class="col-md-4">
-            <div class="gym-light-panel text-center p-4">
+            <div class="gym-light-panel text-center p-3">
                 <img src="<?php echo $fotoMostrar; ?>" alt="Foto de perfil"
-                     class="rounded-circle mx-auto mb-3 gym-avatar-ring">
+                     class="rounded-circle mx-auto mb-2 gym-avatar-ring">
 
-                <h4 class="fw-bold mb-1" style="color: #0f172a;"><?php echo htmlspecialchars($socio->nombre . ' ' . $socio->apellido); ?></h4>
+                <h5 class="fw-bold mb-1" style="color: #0f172a;"><?php echo htmlspecialchars($socio->nombre . ' ' . $socio->apellido); ?></h5>
                 <p class="mb-2 small" style="color: #475569;">DNI: <strong style="color: #0369a1;"><?php echo htmlspecialchars($socio->dni); ?></strong></p>
 
                 <?php if ($socio->fecha_vencimiento >= date('Y-m-d')): ?>
-                    <span class="badge bg-success px-3 py-2 mb-2">Cuota al día</span>
+                    <span class="badge bg-success px-2 py-1 mb-2">Cuota al día</span>
                 <?php else: ?>
-                    <span class="badge bg-danger px-3 py-2 mb-2">Cuota vencida</span>
+                    <span class="badge bg-danger px-2 py-1 mb-2">Cuota vencida</span>
                 <?php endif; ?>
-                <p class="small mb-3" style="color: #334155;">Vencimiento: <strong style="color: #0f172a;"><?php echo htmlspecialchars($socio->fecha_vencimiento); ?></strong></p>
+                <p class="small mb-2" style="color: #334155;">Vencimiento: <strong style="color: #0f172a;"><?php echo htmlspecialchars($socio->fecha_vencimiento); ?></strong></p>
 
-                <div class="gym-light-divider my-3"></div>
+                <div class="gym-light-divider my-2"></div>
 
                 <form method="POST" enctype="multipart/form-data" class="text-start">
                     <input type="hidden" name="accion" value="subir_foto">
                     <input type="hidden" name="dni" value="<?php echo htmlspecialchars($socio->dni); ?>">
-                    <label class="form-label gym-light-label">Cambiar foto de perfil</label>
-                    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm gym-light-control mb-3" required>
-                    <button type="submit" class="btn gym-btn-light-outline btn-sm w-100 py-2">Subir Foto</button>
+                    <label class="form-label gym-light-label small">Cambiar foto de perfil</label>
+                    <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm gym-light-control mb-2" required>
+                    <button type="submit" class="btn gym-btn-light-outline btn-sm w-100 py-1">Subir Foto</button>
                 </form>
             </div>
         </div>
 
         <div class="col-md-8">
-            <ul class="nav nav-tabs gym-light-tabs mb-3" id="perfilTabs" role="tablist">
+            <ul class="nav nav-tabs gym-light-tabs mb-2" id="perfilTabs" role="tablist">
                 <li class="nav-item">
-                    <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#tab-rutina" type="button">Mi Rutina</button>
+                    <button class="nav-link active fw-bold py-2 px-3 small" data-bs-toggle="tab" data-bs-target="#tab-rutina" type="button">Mi Rutina</button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#tab-historial" type="button">Historial</button>
+                    <button class="nav-link fw-bold py-2 px-3 small" data-bs-toggle="tab" data-bs-target="#tab-historial" type="button">Historial</button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#tab-datos" type="button">Mis Datos</button>
+                    <button class="nav-link fw-bold py-2 px-3 small" data-bs-toggle="tab" data-bs-target="#tab-datos" type="button">Mis Datos</button>
                 </li>
             </ul>
 
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="tab-rutina">
-                    <div class="gym-light-panel p-4">
-                        <h5 class="fw-bold mb-3" style="color: #0f172a;">Cargar / Actualizar Rutina</h5>
+                    <div class="gym-light-panel p-3">
+                        <h6 class="fw-bold mb-3" style="color: #0f172a;">Cargar / Actualizar Rutina</h6>
                         <form method="POST">
                             <input type="hidden" name="accion" value="guardar_rutina">
                             <input type="hidden" name="dni" value="<?php echo htmlspecialchars($socio->dni); ?>">
@@ -140,8 +133,8 @@ $fotoMostrar = !empty($socio->foto_url)
                 </div>
 
                 <div class="tab-pane fade" id="tab-historial">
-                    <div class="gym-light-panel p-4">
-                        <h5 class="fw-bold mb-3" style="color: #0f172a;">Historial de Asistencias</h5>
+                    <div class="gym-light-panel p-3">
+                        <h6 class="fw-bold mb-2" style="color: #0f172a;">Historial de Asistencias</h6>
                         <div class="table-responsive">
                             <table class="table gym-light-table table-striped table-hover align-middle">
                                 <thead>
@@ -176,8 +169,8 @@ $fotoMostrar = !empty($socio->foto_url)
                 </div>
 
                 <div class="tab-pane fade" id="tab-datos">
-                    <div class="gym-light-panel p-4">
-                        <h5 class="fw-bold mb-3" style="color: #0f172a;">Modificar Datos Personales</h5>
+                    <div class="gym-light-panel p-3">
+                        <h6 class="fw-bold mb-3" style="color: #0f172a;">Modificar Datos Personales</h6>
                         <form method="POST">
                             <input type="hidden" name="accion" value="actualizar_datos">
                             <input type="hidden" name="dni" value="<?php echo htmlspecialchars($socio->dni); ?>">
@@ -218,6 +211,12 @@ $fotoMostrar = !empty($socio->foto_url)
         </div>
     </div>
 </div>
+
+<?php
+    $toastMensaje = ($feedback && !empty($feedback['mensaje'])) ? $feedback['mensaje'] : null;
+    $toastTipo    = ($feedback && isset($feedback['tipo']) && $feedback['tipo'] === 'danger') ? 'danger' : 'success';
+    require __DIR__ . '/inc/toast.php';
+?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

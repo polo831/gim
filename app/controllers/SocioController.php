@@ -96,7 +96,7 @@ class SocioController
                 SocioModel::registrarPago($idSocio, $fechaPago, $fechaVencimiento);
             }
 
-            header("Location: dashboard.php");
+            header("Location: dashboard.php?sec=socios&msg=socio_guardado");
             exit();
         }
     }
@@ -105,7 +105,7 @@ class SocioController
     {
         if (isset($_GET['id'])) {
             SocioModel::eliminar($_GET['id']);
-            header("Location: dashboard.php");
+            header("Location: dashboard.php?sec=socios&msg=socio_eliminado");
             exit();
         }
     }
