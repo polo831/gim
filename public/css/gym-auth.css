@@ -364,10 +364,52 @@ body.gym-auth-body {
     margin-bottom: 1rem;
 }
 
-.gym-alert-error .btn-close {
+.gym-alert-error .btn-close,
+.gym-alert-success .btn-close {
     margin-left: auto;
     filter: invert(1);
     opacity: 0.75;
+}
+
+.gym-alert-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    background: rgba(22, 163, 74, 0.2);
+    border: 1px solid rgba(74, 222, 128, 0.55);
+    color: #bbf7d0;
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 0.95rem;
+}
+
+.gym-alert-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    background: rgba(13, 139, 255, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #bae6fd;
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 0.95rem;
+}
+
+.gym-forgot-link {
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.gym-forgot-link:hover {
+    color: #93c5fd;
+    text-decoration: underline;
 }
 
 /* =========================================================

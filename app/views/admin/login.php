@@ -8,6 +8,9 @@ if (AdminAuthController::estaAutenticadoAdmin()) {
 }
 
 $error = null;
+$exito = (isset($_GET['msg']) && $_GET['msg'] === 'password_actualizada')
+    ? 'Contraseña actualizada correctamente. Ya podés iniciar sesión.'
+    : null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuario = $_POST['usuario'] ?? '';
@@ -66,6 +69,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h2 class="gym-welcome-title">Bienvenido</h2>
         <p class="gym-helper-text">Ingresá tus credenciales para continuar.</p>
 
+        <?php if ($exito): ?>
+            <div class="gym-alert-success alert-dismissible fade show" role="alert">
+                <span>✅ <?php echo htmlspecialchars($exito); ?></span>
+                <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        <?php endif; ?>
+
         <?php if ($error): ?>
             <div class="gym-alert-error alert-dismissible fade show" role="alert">
                 <span>⚠️ <?php echo htmlspecialchars($error); ?></span>
@@ -104,13 +114,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
             <div class="gym-field-group">
-                <label for="password" class="gym-field-label">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
-                    <span>Contraseña</span>
-                </label>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="password" class="gym-field-label mb-0">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <span>Contraseña</span>
+                    </label>
+                    <a href="recuperar_password.php" class="gym-forgot-link">¿Olvidaste tu contraseña?</a>
+                </div>
                 <div class="gym-input-wrap">
                     <span class="gym-input-icon" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
