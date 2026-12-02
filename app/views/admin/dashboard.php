@@ -462,9 +462,9 @@ if ($secActivo === 'socios' && $filtroEstado !== 'todos') {
 
                 <div class="gym-light-panel p-3 p-md-4 mb-3">
                     <h6 class="fw-bold mb-3 text-center" style="color: #0f172a;">Registrar Pago / Renovar Membresía</h6>
-                    <form action="dashboard.php?sec=cuotas" method="POST" class="row g-2 g-md-3 align-items-end">
+                    <form action="dashboard.php?sec=cuotas" method="POST" class="row g-3 align-items-start">
                         <input type="hidden" name="accion" value="renovar_cuota">
-                        <div class="col-md-5">
+                        <div class="col-md-4">
                             <label class="form-label gym-light-label">Socio</label>
                             <select name="id_socio" class="form-select gym-light-control" required>
                                 <option value="">Seleccionar socio...</option>
@@ -486,7 +486,7 @@ if ($secActivo === 'socios' && $filtroEstado !== 'todos') {
                                 <?php endforeach; ?>
                             </select>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <label class="form-label gym-light-label">Monto ($)</label>
                             <input type="number" step="0.01" name="monto" id="montoPago" class="form-control gym-light-control" placeholder="0.00" required>
                         </div>
@@ -647,7 +647,7 @@ if ($secActivo === 'socios' && $filtroEstado !== 'todos') {
                             <input type="number" step="0.01" name="precio" class="form-control gym-light-control" placeholder="25000" required>
                         </div>
                         <div class="col-md-2">
-                            <button type="submit" class="btn gym-btn-sm-primary w-100 py-2">Crear Plan</button>
+                            <button type="submit" class="btn gym-btn-sm-primary w-100" style="height: 38px;">Crear Plan</button>
                         </div>
                     </form>
                 </div>

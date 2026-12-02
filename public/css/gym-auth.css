@@ -708,10 +708,12 @@ body.gym-light-body {
 }
 
 .gym-light-label {
-    font-size: 0.88rem;
+    display: block;
+    font-size: 0.84rem;
     font-weight: 600;
     color: #1e293b;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
+    white-space: nowrap;
 }
 
 .gym-light-control,
@@ -720,9 +722,15 @@ body.gym-light-body {
     border: 1.5px solid #cbd5e1;
     color: #0f172a;
     border-radius: 9px;
-    padding: 0.48rem 0.75rem;
+    padding: 0.45rem 0.75rem;
     font-size: 0.88rem;
+    line-height: 1.4;
     color-scheme: light;
+}
+
+input.gym-light-control,
+select.gym-light-control {
+    height: 38px;
 }
 
 .gym-light-control:focus {

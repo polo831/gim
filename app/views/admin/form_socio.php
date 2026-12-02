@@ -28,7 +28,7 @@ $secActivo = 'socios';
 
     <?php require __DIR__ . '/_header.php'; ?>
 
-    <div class="container my-4" style="max-width: 540px;">
+    <div class="container my-3" style="max-width: 620px;">
         <div class="gym-light-panel p-4">
             <h2 class="h4 mb-1 text-center fw-bold" style="color: #0f172a;">
                 <?php echo $socioActual ? 'Editar Socio' : 'Registrar Nuevo Socio'; ?>
@@ -71,20 +71,21 @@ $secActivo = 'socios';
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label gym-light-label">Fecha de Nacimiento</label>
+                <div class="row g-3 align-items-start">
+                    <div class="col-md-4 mb-2">
+                        <label class="form-label gym-light-label text-nowrap" style="font-size: 0.82rem;">Fecha de Nacimiento</label>
                         <input type="date" name="fecha_nacimiento" class="form-control gym-light-control" value="<?php echo $socioActual ? htmlspecialchars($socioActual->fecha_nacimiento ?? '') : ''; ?>">
+                        <div class="form-text text-nowrap" style="font-size: 0.75rem;">Opcional</div>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label gym-light-label">Fecha de Pago</label>
+                    <div class="col-md-4 mb-2">
+                        <label class="form-label gym-light-label text-nowrap" style="font-size: 0.82rem;">Fecha de Pago</label>
                         <input type="date" name="fecha_pago" class="form-control gym-light-control" value="<?php echo $socioActual ? htmlspecialchars($socioActual->fecha_pago ?? $socioActual->fecha_alta) : date('Y-m-d'); ?>" required>
-                        <div class="form-text">Día que abonó la cuota</div>
+                        <div class="form-text text-nowrap" style="font-size: 0.75rem;">Día que abonó la cuota</div>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label gym-light-label">Fecha de Vencimiento</label>
+                    <div class="col-md-4 mb-2">
+                        <label class="form-label gym-light-label text-nowrap" style="font-size: 0.82rem;">Fecha de Vencimiento</label>
                         <input type="date" name="fecha_vencimiento" class="form-control gym-light-control" value="<?php echo $socioActual ? htmlspecialchars($socioActual->fecha_vencimiento) : date('Y-m-d', strtotime('+30 days')); ?>" required>
-                        <div class="form-text">Vencimiento del pase</div>
+                        <div class="form-text text-nowrap" style="font-size: 0.75rem;">Vencimiento del pase</div>
                     </div>
                 </div>
 
